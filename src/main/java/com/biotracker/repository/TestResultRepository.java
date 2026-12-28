@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface TestResultRepository extends JpaRepository<TestResult, Long> {
 
-    List<TestResult> findByReportId(Long reportId);
+    List<TestResult> findByReportIdOrderByIdAsc(Long reportId);
 
-    List<TestResult> findByUserIdAndTestNameOrderByTestDateAsc(Long userId, String testName);
+    long countByReportId(Long reportId);
 }
