@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    # A throwaway MySQL that exists only while this job runs
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: biotracker
+          MYSQL_USER: biotracker
+          MYSQL_PASSWORD: ci_password
+          MYSQL_ROOT_PASSWORD: ci_root_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci_root_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    # Same names as application.properties reads. These values only exist inside CI.
+    env:
+      DB_USERNAME: biotracker
+      DB_PASSWORD: ci_password
+      JWT_SECRET: ci-only-secret-key-with-at-least-32-characters
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Build and run all tests
+        run: mvn -B verify
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Check that the Docker image builds
+        run: docker build -t biotracker-backend .

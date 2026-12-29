@@ -1,5 +1,5 @@
 # BioTracker
-
+[![CI](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml)
 A Spring Boot REST API for tracking personal health data. Users register, log in with JWT authentication, and record daily health entries (weight, blood sugar, blood pressure and more). Lab report upload, automatic value extraction and trend analysis are in progress.
 
 ## Tech stack
@@ -78,3 +78,18 @@ security    -> JWT service and filter
 config      -> security and OpenAPI configuration
 exception   -> global error handling
 ```
+## Run with Docker
+
+Requires Docker Desktop.
+
+```
+copy .env.example .env      (then edit .env and set your own passwords)
+docker compose up --build
+```
+
+- API: http://localhost:8082
+- Swagger UI: http://localhost:8082/swagger-ui.html
+- MySQL (optional, for a SQL client): localhost:3307
+
+Stop with `Ctrl + C`, or run `docker compose down`. Add `-v` to also delete the database and uploaded files.
+
