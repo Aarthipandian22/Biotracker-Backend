@@ -1,5 +1,15 @@
 # BioTracker
 [![CI](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml)
+## 🚀 Live Demo
+
+- **API docs (Swagger UI):** https://biotracker-backend.onrender.com/swagger-ui.html
+- **Health check:** https://biotracker-backend.onrender.com/actuator/health
+
+> ⏱️ Hosted on a free tier: if nobody has used it for 15 minutes it goes to sleep, so the **first request can take ~1 minute** to wake up. Uploaded PDFs are not kept after a restart; extracted results are stored permanently in the database.
+
+**Try it:** register → login → click *Authorize* in Swagger and paste the token → upload a lab-report PDF at `POST /api/reports`.
+
+**Deployed with:** Docker · Render (app) · TiDB Cloud (MySQL-compatible database) · GitHub Actions CI
 A Spring Boot REST API for tracking personal health data. Users register, log in with JWT authentication, and record daily health entries (weight, blood sugar, blood pressure and more). Lab report upload, automatic value extraction and trend analysis are in progress.
 
 ## Tech stack
