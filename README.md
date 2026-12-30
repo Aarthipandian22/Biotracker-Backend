@@ -1,7 +1,7 @@
 # BioTracker
 [![CI](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Aarthipandian22/biotracker-backend/actions/workflows/ci.yml)
 ## 🚀 Live Demo
-
+- **Live app:** https://biotracker-frontend.vercel.app
 - **API docs (Swagger UI):** https://biotracker-backend.onrender.com/swagger-ui.html
 - **Health check:** https://biotracker-backend.onrender.com/actuator/health
 
